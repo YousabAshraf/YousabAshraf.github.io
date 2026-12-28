@@ -5,7 +5,7 @@
   const navMenu = document.getElementById("nav-menu");
   const filterButtons = document.querySelectorAll(".filter-btn");
   const projectCards = document.querySelectorAll(".project-card");
-  const copyUrlBtn = document.getElementById("copy-url-btn");
+  const copyEmailBtn = document.getElementById("copy-email-btn");
   const copyFeedback = document.getElementById("copy-feedback");
   const yearEl = document.getElementById("current-year");
 
@@ -62,16 +62,16 @@
     });
   });
 
-  // Copy portfolio link
-  if (copyUrlBtn && copyFeedback) {
+  // Copy email address
+  if (copyEmailBtn && copyFeedback) {
     const defaultNote = copyFeedback.textContent;
-    copyUrlBtn.addEventListener("click", async () => {
-      const url = "https://yousab.me";
+    copyEmailBtn.addEventListener("click", async () => {
+      const email = "yousab000ashraf@gmail.com";
       try {
-        await navigator.clipboard.writeText(url);
-        copyFeedback.textContent = "Copied https://yousab.me to clipboard.";
+        await navigator.clipboard.writeText(email);
+        copyFeedback.textContent = "Copied yousab000ashraf@gmail.com to clipboard.";
       } catch {
-        copyFeedback.textContent = "Portfolio URL: https://yousab.me";
+        copyFeedback.textContent = "Email: yousab000ashraf@gmail.com";
       }
       window.setTimeout(() => {
         copyFeedback.textContent = defaultNote;

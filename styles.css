@@ -512,6 +512,15 @@ code {
   opacity: 0.45;
 }
 
+.meta-link {
+  color: var(--text-secondary);
+  transition: color var(--transition);
+}
+
+.meta-link:hover {
+  color: var(--accent);
+}
+
 /* Portrait Card */
 .portrait-card {
   background: var(--surface);
@@ -527,16 +536,15 @@ code {
   position: relative;
   border-radius: calc(var(--radius-lg) - 8px);
   overflow: hidden;
-  aspect-ratio: 4 / 4.65;
-  background: #e5e7eb;
+  aspect-ratio: 4 / 4.55;
+  background: var(--bg-tinted);
 }
 
 .portrait-card__frame img {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 14%;
-  transform: scale(1.06);
+  object-position: center 18%;
 }
 
 .portrait-card__footer {
@@ -588,6 +596,79 @@ code {
 .highlight-item__label {
   font-size: 0.84rem;
   color: var(--text-muted);
+}
+
+/* Deloitte & Engineering Spotlight */
+.spotlight {
+  display: grid;
+  grid-template-columns: minmax(280px, 0.92fr) minmax(0, 1.25fr);
+  align-items: center;
+  gap: 3rem;
+}
+
+.spotlight__media {
+  position: relative;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  box-shadow: var(--shadow-card);
+}
+
+.spotlight__media img {
+  width: 100%;
+  aspect-ratio: 10 / 9;
+  object-fit: cover;
+  object-position: center 22%;
+}
+
+.spotlight__caption {
+  display: block;
+  padding: 0.85rem 1.15rem;
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  color: var(--text-muted);
+  border-top: 1px solid var(--border);
+  background: var(--surface);
+}
+
+.spotlight__text {
+  color: var(--text-secondary);
+  font-size: 0.99rem;
+  margin-bottom: 1rem;
+}
+
+.spotlight__text strong {
+  color: var(--text-primary);
+}
+
+.spotlight__pillars {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  margin-top: 1.5rem;
+}
+
+.spotlight__pillars > div {
+  padding: 1.05rem 1.15rem;
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  border: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.spotlight__pillars strong {
+  font-family: var(--font-display);
+  font-size: 0.92rem;
+  color: var(--text-primary);
+}
+
+.spotlight__pillars span {
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  line-height: 1.5;
 }
 
 /* Filter Bar */
@@ -932,6 +1013,57 @@ code {
   color: var(--text-secondary);
 }
 
+/* Leadership & Community Grid */
+.leadership-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.35rem;
+}
+
+.leadership-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1.55rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  transition: border-color var(--transition);
+}
+
+.leadership-card:hover {
+  border-color: var(--border-strong);
+}
+
+.leadership-card__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.leadership-card__type {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-muted);
+}
+
+.leadership-card h3 {
+  font-family: var(--font-display);
+  font-size: 1.08rem;
+  font-weight: 700;
+}
+
+.leadership-card p {
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.leadership-card strong {
+  color: var(--text-primary);
+}
+
 /* Contact CTA */
 .contact-card {
   background: var(--surface);
@@ -1041,7 +1173,10 @@ code {
 
   .projects-grid,
   .skills-grid,
-  .edu-grid {
+  .edu-grid,
+  .leadership-grid,
+  .spotlight,
+  .spotlight__pillars {
     grid-template-columns: 1fr;
   }
 
