@@ -58,6 +58,9 @@
         const categories = (card.dataset.category || "").split(" ");
         const visible = selected === "all" || categories.includes(selected);
         card.classList.toggle("is-hidden", !visible);
+        if (visible) {
+          card.classList.add("is-visible");
+        }
       });
     });
   });
